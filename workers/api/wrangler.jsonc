@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "enclaro-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-29",
+  "r2_buckets": [{ "binding": "DOCUMENTS", "bucket_name": "enclaro-private-documents" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "enclaro-db", "database_id": "REPLACE_WITH_D1_DATABASE_ID" }]
+}
