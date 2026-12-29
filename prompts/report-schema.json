@@ -1,0 +1,12 @@
+{
+  "case_id": "string",
+  "status": "PENDING_HUMAN_REVIEW",
+  "executive_summary": "string",
+  "document_overview": [{"label":"string","value":"string","page":1,"excerpt":"string"}],
+  "financial_terms": [{"term":"string","meaning":"string","impact":"string","page":1,"confidence":"high|medium|low"}],
+  "items_to_review": [{"issue":"string","why_it_matters":"string","evidence":{"page":1,"excerpt":"string"},"question_to_ask":"string"}],
+  "scenarios": [{"name":"string","assumptions":["string"],"monthly_payment_eur":0,"total_interest_eur":0}],
+  "missing_information": ["string"],
+  "limitations": ["string"],
+  "human_review": {"reviewer_id":null,"decision":"pending","notes":null}
+}
