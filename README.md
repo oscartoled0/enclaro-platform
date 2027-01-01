@@ -37,7 +37,7 @@ A GitHub Actions workflow runs the type check and production build on pushes and
 ## Deploy
 Production deployment is configured as a manual GitHub Actions workflow: **Actions → Deploy En Claro → Run workflow**.
 
-Before running it, add a GitHub Actions repository secret named `CLOUDFLARE_API_TOKEN`. Create the token in Cloudflare with the minimum permissions required to deploy Workers and manage the `enclaro.work` custom domain: Account Workers Scripts:Edit, Zone Zone:Read and Zone DNS:Edit, scoped to this account and zone. Never commit or paste the token into source code or chat.
+Before running it, add a GitHub Actions repository secret named `CLOUDFLARE_API_TOKEN`. For the first deployment, create an account API token with **Workers Admin** scoped to this Cloudflare account, plus **Workers Routes Write** and **Zone Read** scoped to `enclaro.work`. Workers Admin is needed because the first deploy creates the Worker; subsequent deployments can use Workers Editor once the Worker exists. Never commit or paste the token into source code or chat.
 
 The account ID is configured in `.github/workflows/deploy.yml`. The deployment config is `workers/api/wrangler.jsonc`. It serves the `dist/` SPA assets, routes `/api/*` requests through the Worker and attaches `enclaro.work` as a Workers Custom Domain. The domain is already active in the connected Cloudflare account. Once the secret is configured, run the workflow manually to publish.
 
