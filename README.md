@@ -35,12 +35,11 @@ npm run build
 A GitHub Actions workflow runs the type check and production build on pushes and pull requests to `main`.
 
 ## Deploy
-Authenticate Wrangler with the intended Cloudflare account, then run:
-```bash
-npx wrangler login
-npm run deploy
-```
-The deployment config is `workers/api/wrangler.jsonc`. It serves the `dist/` SPA assets and routes `/api/*` requests through the Worker. Connect `enclaro.work` as a Workers Custom Domain after the domain is active in the same Cloudflare account and its nameservers are delegated to Cloudflare.
+Production deployment is configured as a manual GitHub Actions workflow: **Actions → Deploy En Claro → Run workflow**.
+
+Before running it, add a GitHub Actions repository secret named `CLOUDFLARE_API_TOKEN`. Create the token in Cloudflare with the minimum permissions required to deploy Workers and manage the `enclaro.work` custom domain: Account Workers Scripts:Edit, Zone Zone:Read and Zone DNS:Edit, scoped to this account and zone. Never commit or paste the token into source code or chat.
+
+The account ID is configured in `.github/workflows/deploy.yml`. The deployment config is `workers/api/wrangler.jsonc`. It serves the `dist/` SPA assets, routes `/api/*` requests through the Worker and attaches `enclaro.work` as a Workers Custom Domain. The domain is already active in the connected Cloudflare account. Once the secret is configured, run the workflow manually to publish.
 
 ## Project structure
 - `src/`: bilingual responsive web UI and mortgage simulator
