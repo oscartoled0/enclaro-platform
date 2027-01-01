@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Activity, ArrowLeft, Bot, CheckCircle2, CircleAlert, ClipboardList, Clock3, FileSearch, GitBranch, Landmark, LockKeyhole, RefreshCw, Scale, ScrollText, ShieldCheck, Sparkles, Workflow } from 'lucide-react';
 
-type Status = { ok: boolean; service: string; stage: string; runtime: { enabled: boolean; persistence: string; realtime: string }; agents: { id: string; name: string; specialty: string; description: string; autonomy: string; state: string }[]; approvals: { enabled: boolean; policy: string }; updatedAt: string };
+type Status = { ok: boolean; service: string; stage: string; runtime: { enabled: boolean; persistence: string; realtime: string }; agents: { id: string; name: string; specialty: string; description: string; autonomy: string; state: string }[]; approvals: { enabled: boolean; policy: string }; metrics: { activeExecutions: number; totalTasks: number; pendingApprovals: number }; updatedAt: string };
 const iconMap = [FileSearch, Landmark, Scale, Activity, ClipboardList, ScrollText];
 
 export default function ControlCenter() {
@@ -37,8 +37,8 @@ export default function ControlCenter() {
         <div className="control-banner"><div className="control-banner-icon"><Sparkles size={20}/></div><div><strong>Control plane foundation</strong><p>The dashboard is connected to the En Claro Worker. Agent execution is not enabled yet, so no task activity is being fabricated.</p></div><span className="control-stage">FOUNDATION</span></div>
         <div className="control-metrics">
           <article><span>Specialist definitions</span><strong>{data?.agents.length ?? '—'}</strong><small>Registered in platform</small></article>
-          <article><span>Active executions</span><strong>0</strong><small>Runtime not provisioned</small></article>
-          <article><span>Pending approvals</span><strong>0</strong><small>Approval queue not connected</small></article>
+          <article><span>Active executions</span><strong>{data?.metrics.activeExecutions ?? 0}</strong><small>Runtime not provisioned</small></article>
+          <article><span>Pending approvals</span><strong>{data?.metrics.pendingApprovals ?? 0}</strong><small>Stored in D1</small></article>
           <article><span>Runtime status</span><strong className="metric-text">{data?.runtime.enabled ? 'Online' : 'Not enabled'}</strong><small>{data?.runtime.persistence ?? 'Checking infrastructure'}</small></article>
         </div>
         <section className="control-section" id="agents"><div className="control-section-head"><div><div className="control-eyebrow">SPECIALIST LAYER</div><h2>Agent registry</h2><p>Initial agent responsibilities and operating boundaries.</p></div><span className="control-count">06 AGENTS</span></div>
