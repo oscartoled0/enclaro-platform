@@ -9,14 +9,6 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
   },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "enclaro-control",
-      "database_id": "46b085b6-5a43-4d45-8872-eca11ae93ea9",
-      "migrations_dir": "../../infrastructure/database"
-    }
-  ],
   "routes": [
     { "pattern": "enclaro.work", "custom_domain": true }
   ],
